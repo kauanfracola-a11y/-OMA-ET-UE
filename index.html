@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Surpresa ❤️</title>
+
+  <style>
+    body {
+      background: #ffe6ee;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+      overflow: hidden;
+    }
+
+    input, button {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    button {
+      background-color: #ff4d6d;
+      color: white;
+      cursor: pointer;
+    }
+
+    .box {
+      margin-top: 25px;
+      display: none;
+    }
+
+    #texto {
+      font-size: 20px;
+      margin-top: 20px;
+      min-height: 30px;
+    }
+
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 24px;
+      animation: subir 3s linear forwards;
+    }
+
+    @keyframes subir {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-600px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PERGUNTA 1 -->
+  <div id="pergunta1">
+    <h2>Oi benzinhooo, você me ama?</h2>
+    <input id="resp1" placeholder="sim / nao">
+    <br>
+    <button onclick="responder1()">Responder</button>
+  </div>
+
+  <p id="texto"></p>
+
+  <!-- SURPRESA -->
+  <div id="surpresa" class="box">
+    <p>Eu tenho uma surpresa pra você 😈</p>
+    <button onclick="mostrarPergunta2()">Continuar</button>
+  </div>
+
+  <!-- PERGUNTA 2 -->
+  <div id="pergunta2" class="box">
+    <p>Quer saber qual é a surpresa?</p>
+    <input id="resp2" placeholder="sim / nao">
+    <br>
+    <button onclick="responder2()">Responder</button>
+  </div>
+
+  <script>
+    function responder1() {
+      let i = document.getElementById("resp1")
+      let r = i.value.toLowerCase().trim()
+      let t = document.getElementById("texto")
+
+      if (r !== "sim" && r !== "nao") {
+        t.innerText = "Responde só com sim ou nao 😑"
+        i.value = ""
+        i.focus()
+        return
+      }
+
+      t.innerText = r === "sim" ? "EBAAAAAAAAA ❤️" : "Mesmo assim eu te adoro 💔"
+      document.getElementById("surpresa").style.display = "block"
+    }
+
+    function mostrarPergunta2() {
+      document.getElementById("pergunta2").style.display = "block"
+    }
+
+    function responder2() {
+      let i = document.getElementById("resp2")
+      let r = i.value.toLowerCase().trim()
+      let t = document.getElementById("texto")
+
+      if (r !== "sim" && r !== "nao") {
+        t.innerText = "Só vale sim ou nao 😑"
+        i.value = ""
+        i.focus()
+        return
+      }
+
+      t.innerText = ""
+
+      setTimeout(() => {
+        if (r === "sim") {
+          t.innerText = "Eu te amo demais ❤️🔥"
+          soltarCoracoes()
+        } else {
+          t.innerText = "Você não sabe brincar 😒"
+        }
+      }, 2000)
+    }
+
+    function soltarCoracoes() {
+      for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div")
+        heart.className = "heart"
+        heart.innerText = "❤️"
+        heart.style.left = Math.random() * window.innerWidth + "px"
+        heart.style.bottom = "0px"
+        heart.style.fontSize = (20 + Math.random() * 20) + "px"
+        document.body.appendChild(heart)
+
+        setTimeout(() => heart.remove(), 3000)
+      }
+    }
+  </script>
+
+</body>
+</html>
